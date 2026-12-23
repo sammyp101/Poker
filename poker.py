@@ -1,4 +1,5 @@
 from cards import parse_cards
+from itertools import combinations
 
 def count_ranks (cards):  # Counts how many cards of each number
     counts = {}
@@ -93,7 +94,17 @@ def hand_name(results):    # Turns results from evaluate_5 into a name
              7: "Full House", 8: "Four of a kind" ,9: "Straight Flush", 10: "Royal Flush"}
     return name[results[0]]
 
-                             
+def best_hand (cards):       # Returns best evaluate_5 result from 5–7 cards, by trying every 5-card group
+    best = (0,[0])
+    for group in combinations(cards, 5):
+        score = evaluate_5(group)
+        if score[0]>best[0]:
+            best = score
+        elif score[0] == best[0]:
+            if score[1] >best[1]:
+                best = score
+    return best
+
 
 
     
@@ -120,4 +131,10 @@ if __name__ == "__main__":
     wheel = evaluate_5(parse_cards(["spade a", "heart 2", "diamond 3", "clover 4", "spade 5"]))
     six   = evaluate_5(parse_cards(["spade 2", "heart 3", "diamond 4", "clover 5", "spade 6"]))
     print(six > wheel)   # True
+
+    seven = parse_cards(["spade a", "heart a", "spade k", "diamond k", "clover k", "spade 2", "heart 7"])
+    print(best_hand(seven))    # (7, [13, 14])  full house
+
+    hidden = parse_cards(["spade 2", "heart 5", "diamond 6", "clover 7", "spade 8", "heart 9", "diamond k"])
+    print(best_hand(hidden))   # (5, [9, 8, 7, 6, 5])  hidden straight
     
