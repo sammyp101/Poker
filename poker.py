@@ -87,7 +87,11 @@ def evaluate_5(cards):   # Scores exactly 5 cards from 1 (high card) to 10 (roya
         return (2, order)
     else:                   # High cards
         return (1, order)
-    
+
+def hand_name(results):    # Turns results from evaluate_5 into a name
+    name = {1: "High Cards", 2: "One Pair", 3: "Two Pairs", 4: "Three of a kind", 5: "Straight", 6: "Flush", 
+             7: "Full House", 8: "Four of a kind" ,9: "Straight Flush", 10: "Royal Flush"}
+    return name[results[0]]
 
                              
 
