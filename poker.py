@@ -37,6 +37,20 @@ def is_straight (cards):      # Determines if cards are in straight
             continue
     return True
 
+def tiebreakOrder (counts): # Card values in order of importance: most repeated first, then highest.
+    order = []
+    for how_many in [4,3,2,1]:
+        group = []
+        for number in counts:
+            if counts[number]== how_many:
+                group.append(number)
+        group.sort(reverse = True)
+        order.extend(group)
+    return order
+    
+
+    
+    
 def evaluate_5(cards):   # Scores exactly 5 cards from 1 (high card) to 10 (royal flush)
     numbers = []         
     for number in cards:
@@ -48,29 +62,31 @@ def evaluate_5(cards):   # Scores exactly 5 cards from 1 (high card) to 10 (roya
     counts = count_ranks(cards)
     flush = is_flush(cards)
     straight = is_straight(cards)
-
+    order = tiebreakOrder (counts) 
+    if numbers == [2,3,4,5,14]:
+        order = [5,4,3,2,14]
     pattern = sorted(counts.values(), reverse=True) # Reversed so the first value is always the highest
 
     if flush and straight and numbers == [10,11,12,13,14]: # Royal Flush
-        return 10
+        return (10, order)
     elif flush and straight:  # Straight flush
-        return 9
+        return (9, order)
     elif pattern[0] ==4:    # Four of a kind
-        return 8
+        return (8, order)
     elif pattern[0] == 3 and pattern[1] == 2:   # Full house
-        return 7
+        return (7, order)
     elif flush:             # Flush
-        return 6 
+        return (6, order) 
     elif straight:          # Straight
-        return 5
+        return (5, order)
     elif pattern[0] == 3:   # Three of a kind
-        return 4
+        return (4, order)
     elif pattern[0] == 2 and pattern[1]==2:   # Two pair
-        return 3
+        return (3, order)
     elif pattern[0] == 2:   # One pair
-        return 2
+        return (2, order)
     else:                   # High cards
-        return 1
+        return (1, order)
     
 
                              
@@ -93,4 +109,11 @@ if __name__ == "__main__":
     print(is_straight(parse_cards(["spade 5", "heart 6", "diamond 9", "clover j", "spade k"])))   # False
     print(is_straight(hand))                                                                       # False
 
+    kk = evaluate_5(parse_cards(["spade k", "heart k", "diamond 9", "clover 7", "spade 5"]))
+    qq = evaluate_5(parse_cards(["spade q", "heart q", "diamond a", "clover k", "spade j"]))
+    print(kk > qq)       # True
+
+    wheel = evaluate_5(parse_cards(["spade a", "heart 2", "diamond 3", "clover 4", "spade 5"]))
+    six   = evaluate_5(parse_cards(["spade 2", "heart 3", "diamond 4", "clover 5", "spade 6"]))
+    print(six > wheel)   # True
     
