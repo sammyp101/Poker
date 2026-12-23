@@ -45,7 +45,7 @@ def remaining_deck(known_cards):          #known_cards == deck from parse_cards
     return new_deck
 
 
-
+#testing 
 if __name__ == "__main__":
     print(parse_card("spade a"))
     print(parse_card("Heart 10"))
