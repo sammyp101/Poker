@@ -105,6 +105,18 @@ def best_hand (cards):       # Returns best evaluate_5 result from 5–7 cards, 
                 best = score
     return best
 
+def winner(my_cards, opp_cards, board):         # Returns the winner (used in simulations)
+    mine = best_hand(my_cards+board)
+    theirs = best_hand (opp_cards + board)
+    if mine > theirs:
+        return "me"
+    elif theirs > mine:
+        return "opponent"
+    else:
+        return "tie"
+    
+
+    
 
 
     
