@@ -1,6 +1,7 @@
 from cards import parse_cards
+from cards import remaining_deck 
 from itertools import combinations
-
+import random 
 def count_ranks (cards):  # Counts how many cards of each number
     counts = {}
     for card in cards:
@@ -114,7 +115,33 @@ def winner(my_cards, opp_cards, board):         # Returns the winner (used in si
         return "opponent"
     else:
         return "tie"
-    
+
+
+def one_round(my_cards, board):
+    cards = remaining_deck (my_cards + board)
+    drawing = 7 - len(board)
+    possible_cards = random.sample(cards, drawing)
+    opp_cards = possible_cards[:2]
+    board_cards = possible_cards[2:] + board
+    return winner (my_cards, opp_cards, board_cards)
+
+def win_rate (my_cards, board, trials = 10000):  # Monte Carlo simulation(default)
+    if trials <= 0 or trials > 10000:
+        raise ValueError(f"trials must be between 1 and 10000. You entered {trials}.")
+    win = 0
+    lose = 0
+    tie = 0
+    for i in range (trials):
+        result = one_round(my_cards, board)
+        if result == "me":
+            win +=1
+        elif result == "opponent":
+            lose+=1
+        else:
+            tie +=1
+
+    return win/trials, tie/trials         # returns win rate and tie rate to help with choosing
+
 
     
 
@@ -149,4 +176,6 @@ if __name__ == "__main__":
 
     hidden = parse_cards(["spade 2", "heart 5", "diamond 6", "clover 7", "spade 8", "heart 9", "diamond k"])
     print(best_hand(hidden))   # (5, [9, 8, 7, 6, 5])  hidden straight
-    
+
+    my = parse_cards(["spade a", "heart a"])
+    print(win_rate(my, []))   # about 0.85
