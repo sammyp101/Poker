@@ -43,22 +43,3 @@ def remaining_deck(known_cards):          #known_cards == deck from parse_cards
             new_deck.append(card)
 
     return new_deck
-
-
-#testing 
-if __name__ == "__main__":
-    print(parse_card("spade a"))
-    print(parse_card("Heart 10"))
-    print(parse_card("clover j"))
-    
-    deck = make_deck()
-    print(len(deck))   # 52
-    print(deck[:3])    # [(2, 's'), (3, 's'), (4, 's')]
-
-    known = [parse_card("spade a"), parse_card("heart k")]
-    rest = remaining_deck(known)
-    print(len(rest))            # 50
-    print((14, 's') in rest)    # False
-
-   
-
