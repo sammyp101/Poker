@@ -1,0 +1,14 @@
+# Python's automatic files
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+
+# Editor settings
+.vscode/
+
+# OS junk files
+.DS_Store
+Thumbs.db

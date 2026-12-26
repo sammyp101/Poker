@@ -1,6 +1,7 @@
 # This file is for card collection. It returns the remaining deck by eliminating known cards.
 shapes= {"spade" : "s", "clover" : "c", "heart" : "h", "diamond" : "d"}
 numbers = {"2" : 2, "3" : 3, "4" : 4, "5" : 5, "6" : 6, "7" : 7, "8" : 8, "9" : 9, "10" : 10, "jack" : 11, "j" : 11, "queen" : 12, "q" : 12, "king" : 13, "k" : 13,  "ace" : 14, "a" : 14}
+number_names = {2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "10", 11: "Jack", 12: "Queen", 13: "King", 14: "Ace"}
 
 def parse_card (text):
     text = text.lower()
