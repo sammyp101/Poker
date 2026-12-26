@@ -13,8 +13,7 @@ def parse_card (text):
         raise ValueError (f"Invalid input. Your shape doesn't exist. You entered: {shape}")
     elif number not in numbers:
         raise ValueError (f"Invalid input. Your number is invalid. You entered: {number}")
-    else:
-        return (numbers[number],shapes[shape])
+    return (numbers[number],shapes[shape])
 
 def parse_cards (text_list):
     cards = []
@@ -22,7 +21,7 @@ def parse_cards (text_list):
         card = parse_card(text)
         for card2 in cards:
             if card == card2:
-                raise ValueError (f"You entered {card} twice.")
+                raise ValueError (f"You entered \"{text}\" twice.")
         cards.append(card)
     return cards
                                 
